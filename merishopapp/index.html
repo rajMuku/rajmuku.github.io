@@ -1,0 +1,1518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Meri Shop App - Discover verified food sellers, explore local food products and shop smart.">
+  <meta name="theme-color" content="#16834a">
+
+  <title>Meri Shop App | Food Sellers & Products</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #17251c;
+      background: #fff;
+    }
+
+    /* HEADER */
+
+    header {
+      min-height: 75px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      box-shadow: 0 2px 12px #0000000d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #16834a;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #16834a;
+    }
+
+    /* PAGE SYSTEM */
+
+    .page {
+      display: none;
+      min-height: 70vh;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 440px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(120deg, #effaf2, #e2f5e8);
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .tag {
+      color: #16834a;
+      font-weight: bold;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #16834a;
+    }
+
+    .hero p {
+      color: #66736a;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 28px;
+      background: #16834a;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #106438;
+    }
+
+    /* FOOD SELLERS */
+
+    .sellers-section {
+      padding: 70px 7%;
+      background: #f8faf8;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #66736a;
+      line-height: 1.7;
+    }
+
+    #sellersMessage {
+      text-align: center;
+      color: #66736a;
+      padding: 30px 10px;
+      line-height: 1.7;
+    }
+
+    #retryBtn {
+      display: none;
+      margin: 15px auto;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 7px;
+      background: #16834a;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* SELLER SECTION */
+
+    .seller-section {
+      background: white;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 14px #0000000b;
+      border: 1px solid #edf1ed;
+    }
+
+    .seller-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .seller-profile {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #eef5ef;
+      flex-shrink: 0;
+    }
+
+    .seller-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .seller-info h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+      color: #17251c;
+    }
+
+    .seller-info p {
+      color: #66736a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .fssai-badge {
+      display: inline-block;
+      background: #e9f8ee;
+      color: #16834a;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 5px;
+      margin-top: 9px;
+    }
+
+    .fssai-number {
+      color: #66736a;
+      font-size: 12px;
+      margin-top: 7px;
+      word-break: break-all;
+    }
+
+    .seller-products-heading {
+      font-size: 19px;
+      margin-bottom: 17px;
+      padding-top: 18px;
+      border-top: 1px solid #edf1ed;
+    }
+
+    /* PRODUCT GRID */
+
+    .seller-products {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid #edf1ed;
+      border-radius: 11px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      outline-offset: 3px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 5px 15px #00000012;
+    }
+
+    .product-card:focus-visible {
+      outline: 2px solid #16834a;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #eef2ee;
+    }
+
+    .product-card h4 {
+      font-size: 15px;
+      margin: 12px 0 8px;
+      color: #17251c;
+    }
+
+    .product-price {
+      color: #16834a;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .product-mrp {
+      color: #999;
+      font-size: 12px;
+      text-decoration: line-through;
+      margin-left: 5px;
+    }
+
+    .product-weight {
+      color: #777;
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .product-hint {
+      color: #16834a;
+      font-size: 11px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* FOOD SAFETY */
+
+    .food-safety {
+      padding: 70px 7%;
+      background: #fff;
+    }
+
+    .safety-intro {
+      max-width: 750px;
+      margin: 0 auto 35px;
+      text-align: center;
+      color: #66736a;
+      line-height: 1.8;
+    }
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .safety-card {
+      padding: 23px;
+      border: 1px solid #e8eee9;
+      border-radius: 12px;
+      background: #fbfdfb;
+    }
+
+    .safety-icon {
+      font-size: 29px;
+      margin-bottom: 13px;
+    }
+
+    .safety-card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .safety-card p {
+      color: #66736a;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .safety-note {
+      background: #effaf2;
+      border-left: 4px solid #16834a;
+      padding: 20px;
+      margin-top: 28px;
+      border-radius: 7px;
+      color: #45614e;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* DOWNLOAD APP */
+
+    .download-section {
+      padding: 75px 6%;
+      text-align: center;
+      background: linear-gradient(120deg, #effaf2, #e2f5e8);
+    }
+
+    .download-section h2 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .download-section p {
+      color: #66736a;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .store-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .store-buttons a {
+      transition: transform 0.2s;
+    }
+
+    .store-buttons a:hover {
+      transform: translateY(-4px);
+    }
+
+    .store-buttons img {
+      display: block;
+      width: 180px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    /* ABOUT PAGE */
+
+    .content-page {
+      max-width: 1000px;
+      margin: auto;
+      padding: 75px 7%;
+      min-height: 600px;
+    }
+
+    .content-page h1 {
+      color: #16834a;
+      font-size: 38px;
+      margin-bottom: 25px;
+    }
+
+    .content-page h2 {
+      font-size: 22px;
+      margin: 28px 0 12px;
+    }
+
+    .content-page p {
+      color: #66736a;
+      line-height: 1.9;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #17251c;
+      color: white;
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    .footer-logo {
+      color: #5bd58a;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: #5bd58a;
+    }
+
+    footer p {
+      color: #b8c5bc;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 900px) {
+      .seller-products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .safety-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width: 650px) {
+
+      header {
+        min-height: 70px;
+        padding: 13px 5%;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .logo {
+        font-size: 24px;
+      }
+
+      nav {
+        gap: 16px;
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 390px;
+        padding: 65px 6%;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .sellers-section,
+      .food-safety {
+        padding: 50px 5%;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+
+      .seller-section {
+        padding: 14px;
+        margin-bottom: 20px;
+      }
+
+      .seller-header {
+        gap: 12px;
+      }
+
+      .seller-profile {
+        width: 72px;
+        height: 72px;
+      }
+
+      .seller-info h3 {
+        font-size: 18px;
+      }
+
+      .seller-info p {
+        font-size: 12px;
+      }
+
+      .seller-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .product-card {
+        padding: 8px;
+      }
+
+      .product-card img {
+        height: 125px;
+      }
+
+      .product-card h4 {
+        font-size: 13px;
+      }
+
+      .product-price {
+        font-size: 15px;
+      }
+
+      .safety-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .safety-card {
+        padding: 18px;
+      }
+
+      .content-page {
+        padding: 55px 6%;
+      }
+
+      .content-page h1 {
+        font-size: 30px;
+      }
+
+      .download-section {
+        padding: 55px 5%;
+      }
+
+      .download-section h2 {
+        font-size: 27px;
+      }
+
+      .store-buttons {
+        gap: 8px;
+      }
+
+      .store-buttons img {
+        width: 150px;
+        height: 58px;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo" onclick="showPage('home')">
+      Meri Shop
+    </div>
+
+    <nav>
+      <a href="#home" class="active" data-page="home">Home</a>
+
+      <a href="#about" data-page="about">About Us</a>
+
+      <a href="#food-safety" onclick="showPage('home')">
+        Food Safety
+      </a>
+
+      <a
+        href="https://rajmuku.github.io/merishop-privacy-policy/merishop.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Privacy Policy
+      </a>
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <!-- HOME PAGE -->
+
+    <section class="page active" id="home">
+
+      <!-- HERO -->
+
+      <section class="hero">
+
+        <div class="hero-content">
+
+          <div class="tag">
+            WELCOME TO MERI SHOP APP
+          </div>
+
+          <h1>
+            Shop Local,<br>
+            <span>Shop Smart!</span>
+          </h1>
+
+          <p>
+            Discover local food sellers, explore food products
+            and support local businesses with Meri Shop App.
+          </p>
+
+          <a href="#food-sellers" class="btn">
+            Explore Food Sellers
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOD SELLERS AND PRODUCTS -->
+
+      <section class="sellers-section" id="food-sellers">
+
+        <div class="section-heading">
+
+          <h2>Food Sellers & Products</h2>
+
+          <p>
+            Discover food sellers with verified FSSAI
+            details and explore their available food products.
+          </p>
+
+        </div>
+
+        <p id="sellersMessage">
+          Loading food sellers and products...
+        </p>
+
+        <button id="retryBtn" onclick="loadFoodSellers()">
+          Try Again
+        </button>
+
+        <div id="sellersContainer"></div>
+
+      </section>
+
+
+      <!-- FOOD SAFETY INFORMATION -->
+
+      <section class="food-safety" id="food-safety">
+
+        <div class="section-heading">
+
+          <h2>Food Safety & Consumer Awareness</h2>
+
+          <p>
+            Your health and food safety matter.
+          </p>
+
+        </div>
+
+        <div class="safety-intro">
+
+          Meri Shop encourages customers to make informed
+          food choices. Always check product information,
+          packaging and storage instructions before consuming food.
+
+        </div>
+
+        <div class="safety-grid">
+
+          <div class="safety-card">
+
+            <div class="safety-icon">🛡️</div>
+
+            <h3>Check FSSAI Details</h3>
+
+            <p>
+              Check the seller's displayed FSSAI license or
+              registration number. You can verify license
+              details through the official FSSAI FoSCoS portal.
+            </p>
+
+          </div>
+
+
+          <div class="safety-card">
+
+            <div class="safety-icon">📅</div>
+
+            <h3>Check Expiry & Best Before</h3>
+
+            <p>
+              Always check manufacturing date, expiry date
+              or best-before information, wherever applicable.
+              Avoid consuming expired food products.
+            </p>
+
+          </div>
+
+
+          <div class="safety-card">
+
+            <div class="safety-icon">🥜</div>
+
+            <h3>Check Allergens</h3>
+
+            <p>
+              Read ingredient and allergen information carefully.
+              Common allergens may include milk, peanuts,
+              tree nuts, soy, wheat and other ingredients.
+            </p>
+
+          </div>
+
+
+          <div class="safety-card">
+
+            <div class="safety-icon">📦</div>
+
+            <h3>Check Food Packaging</h3>
+
+            <p>
+              Do not consume products with damaged, leaking,
+              opened or tampered packaging. Check the food
+              label before purchasing packaged products.
+            </p>
+
+          </div>
+
+
+          <div class="safety-card">
+
+            <div class="safety-icon">🌡️</div>
+
+            <h3>Follow Storage Instructions</h3>
+
+            <p>
+              Follow the storage instructions printed on
+              the food label. Refrigerate products when
+              required and avoid improper storage.
+            </p>
+
+          </div>
+
+
+          <div class="safety-card">
+
+            <div class="safety-icon">🥗</div>
+
+            <h3>Check Food Information</h3>
+
+            <p>
+              Check vegetarian or non-vegetarian symbols,
+              ingredients, net quantity and nutritional
+              information wherever applicable.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="safety-note">
+
+          <strong>Important Food Safety Notice</strong>
+
+          <p>
+            Food products should be prepared, handled,
+            packed, stored and delivered following
+            applicable food safety and hygiene requirements.
+            Customers should follow product-specific
+            storage and consumption instructions.
+          </p>
+
+          <p style="margin-top:10px">
+
+            Product information and FSSAI details displayed
+            on this website are based on information
+            provided and maintained by the respective sellers.
+            Always check the actual product label and
+            applicable license details before purchase.
+
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- DOWNLOAD APP -->
+
+      <section class="download-section" id="download-app">
+
+        <h2>Download Meri Shop App</h2>
+
+        <p>
+          Explore local shops, discover food products
+          and enjoy a convenient shopping experience
+          through the Meri Shop App.
+        </p>
+
+        <div class="store-buttons">
+
+          <a
+            href="https://play.google.com/store/apps/details?id=com.meriShopApp&pcampaignid=web_share"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Meri Shop on Google Play"
+          >
+
+            <img
+              src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+              alt="Get it on Google Play"
+            >
+
+          </a>
+
+
+          <a
+            href="https://apps.apple.com/in/app/meri-shop/id6800279136"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Meri Shop on Apple App Store"
+          >
+
+            <img
+              src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us"
+              alt="Download on the App Store"
+            >
+
+          </a>
+
+        </div>
+
+        <p>
+          Available on Android and iOS.
+        </p>
+
+      </section>
+
+    </section>
+
+
+    <!-- ABOUT PAGE -->
+
+    <section class="page" id="about">
+
+      <div class="content-page">
+
+        <h1>About Meri Shop App</h1>
+
+        <p>
+          Welcome to Meri Shop App, a platform designed
+          to connect customers with local shops and businesses.
+        </p>
+
+        <p>
+          Our goal is to make local shopping easier
+          and more convenient by helping customers
+          discover shops and explore available products.
+        </p>
+
+        <h2>Our Mission</h2>
+
+        <p>
+          Our mission is to support local businesses,
+          help shops reach more customers and provide
+          a convenient shopping experience.
+        </p>
+
+        <h2>Food Sellers & Products</h2>
+
+        <p>
+          Customers can explore food sellers, view their
+          available food products and check the FSSAI
+          details displayed by eligible sellers.
+        </p>
+
+        <h2>Food Safety Awareness</h2>
+
+        <p>
+          We encourage customers to check food labels,
+          ingredients, allergen information, expiry dates
+          and storage instructions before consuming food.
+        </p>
+
+        <h2>Shop Local, Shop Smart!</h2>
+
+        <p>
+          Thank you for being a part of Meri Shop App.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-logo">
+      Meri Shop App
+    </div>
+
+    <div class="footer-links">
+
+      <a href="#home">Home</a>
+
+      <a href="#about">About Us</a>
+
+      <a href="#food-safety" onclick="showPage('home')">
+        Food Safety
+      </a>
+
+      <a
+        href="https://rajmuku.github.io/merishop-privacy-policy/merishop.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Privacy Policy
+      </a>
+
+    </div>
+
+    <p>
+      © 2026 Meri Shop App. All Rights Reserved.
+    </p>
+
+    <p>
+      Shop Local, Shop Smart!
+    </p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* =====================================
+       PAGE NAVIGATION
+    ===================================== */
+
+    function showPage(pageName) {
+
+      const validPages = ["home", "about"];
+
+      if (!validPages.includes(pageName)) {
+        pageName = "home";
+      }
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.getElementById(pageName).classList.add("active");
+
+      document.querySelectorAll("nav a[data-page]").forEach(link => {
+
+        link.classList.toggle(
+          "active",
+          link.dataset.page === pageName
+        );
+
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    function handleNavigation() {
+
+      const pageName =
+        location.hash.replace("#", "") || "home";
+
+      showPage(pageName);
+
+      if (pageName === "food-safety") {
+        showPage("home");
+
+        setTimeout(() => {
+          document.getElementById("food-safety")
+            .scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+
+    }
+
+    window.addEventListener("hashchange", handleNavigation);
+
+    handleNavigation();
+
+
+    /* =====================================
+       DOWNLOAD APP
+    ===================================== */
+
+    function scrollToDownload() {
+
+      document.getElementById("download-app")
+        .scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+    }
+
+
+    /* =====================================
+       FOOD SELLERS API
+    ===================================== */
+
+    const API_URL =
+      "https://9pqdqgmzu3.ap-south-1.awsapprunner.com/public/food-sellers-with-products";
+
+
+    const sellersContainer =
+      document.getElementById("sellersContainer");
+
+    const sellersMessage =
+      document.getElementById("sellersMessage");
+
+    const retryBtn =
+      document.getElementById("retryBtn");
+
+
+    let loadingSellers = false;
+
+
+    /* SAFE IMAGE URL */
+
+    function getSafeImage(url) {
+
+      if (typeof url !== "string" || !url.trim()) {
+        return "";
+      }
+
+      try {
+
+        const parsed = new URL(url);
+
+        if (
+          parsed.protocol === "https:" ||
+          parsed.protocol === "http:"
+        ) {
+          return parsed.href;
+        }
+
+      } catch (error) {
+
+        return "";
+
+      }
+
+      return "";
+
+    }
+
+
+    /* CREATE IMAGE */
+
+    function createImage(url, alt, className) {
+
+      const img = document.createElement("img");
+
+      img.className = className;
+
+      img.alt = alt;
+
+      img.loading = "lazy";
+
+      const safeUrl = getSafeImage(url);
+
+      if (safeUrl) {
+        img.src = safeUrl;
+      } else {
+        img.style.display = "none";
+      }
+
+      img.onerror = () => {
+        img.style.display = "none";
+      };
+
+      return img;
+
+    }
+
+
+    /* CREATE SELLER */
+
+    function createSellerCard(seller) {
+
+      const section = document.createElement("section");
+
+      section.className = "seller-section";
+
+
+      /* SELLER HEADER */
+
+      const header = document.createElement("div");
+
+      header.className = "seller-header";
+
+
+      const profile = createImage(
+        seller.profileUrl,
+        seller.shopName || "Food Seller",
+        "seller-profile"
+      );
+
+      const info = document.createElement("div");
+
+      info.className = "seller-info";
+
+
+      const shopName = document.createElement("h3");
+
+      shopName.textContent =
+        seller.shopName || "Food Seller";
+
+
+      const owner = document.createElement("p");
+
+      if (seller.ownerName) {
+        owner.textContent = "Owner: " + seller.ownerName;
+      }
+
+
+      const address = document.createElement("p");
+
+      const addressParts = [
+        seller.address,
+        seller.city,
+        seller.state
+      ].filter(Boolean);
+
+      address.textContent = addressParts.join(", ");
+
+
+      const badge = document.createElement("span");
+
+      badge.className = "fssai-badge";
+
+      badge.textContent = "✓ FSSAI Verified";
+
+
+      const fssaiNumber = document.createElement("p");
+
+      fssaiNumber.className = "fssai-number";
+
+      fssaiNumber.textContent =
+        "FSSAI License / Registration No.: " +
+        seller.fssaiNumber;
+
+
+      info.append(
+        shopName,
+        owner,
+        address,
+        badge,
+        fssaiNumber
+      );
+
+      header.append(profile, info);
+
+
+      /* PRODUCTS HEADING */
+
+      const productsHeading =
+        document.createElement("h4");
+
+      productsHeading.className =
+        "seller-products-heading";
+
+      productsHeading.textContent = "Food Products";
+
+
+      /* PRODUCTS GRID */
+
+      const productsGrid =
+        document.createElement("div");
+
+      productsGrid.className = "seller-products";
+
+
+      seller.products.forEach(item => {
+
+        const card = document.createElement("article");
+
+        card.className = "product-card";
+
+        card.setAttribute("role", "button");
+
+        card.setAttribute("tabindex", "0");
+
+        card.setAttribute(
+          "aria-label",
+          (item.itemName || "Food Product") +
+          ". Download Meri Shop App to explore."
+        );
+
+
+        /* PRODUCT IMAGE */
+
+        const imageUrl = Array.isArray(item.imageUrls)
+          ? item.imageUrls[0]
+          : "";
+
+        const img = createImage(
+          imageUrl,
+          item.itemName || "Food Product",
+          ""
+        );
+
+
+        /* PRODUCT NAME */
+
+        const name = document.createElement("h4");
+
+        name.textContent =
+          item.itemName || "Food Product";
+
+
+        /* PRICE */
+
+        const priceRow = document.createElement("div");
+
+        const price = document.createElement("span");
+
+        price.className = "product-price";
+
+        const displayPrice =
+          item.totalPrice ?? item.price ?? 0;
+
+        price.textContent =
+          "₹" + Number(displayPrice).toFixed(2);
+
+
+        priceRow.append(price);
+
+
+        /* MRP */
+
+        if (
+          item.mrp &&
+          Number(item.mrp) > Number(displayPrice)
+        ) {
+
+          const mrp = document.createElement("span");
+
+          mrp.className = "product-mrp";
+
+          mrp.textContent = "₹" + item.mrp;
+
+          priceRow.append(mrp);
+
+        }
+
+
+        /* WEIGHT */
+
+        const weight = document.createElement("p");
+
+        weight.className = "product-weight";
+
+        if (item.weight) {
+          weight.textContent = "Weight: " + item.weight;
+        }
+
+
+        /* DOWNLOAD MESSAGE */
+
+        const hint = document.createElement("p");
+
+        hint.className = "product-hint";
+
+        hint.textContent = "Tap to explore in app →";
+
+
+        card.append(
+          img,
+          name,
+          priceRow,
+          weight,
+          hint
+        );
+
+
+        card.addEventListener("click", scrollToDownload);
+
+        card.addEventListener("keydown", event => {
+
+          if (
+            event.key === "Enter" ||
+            event.key === " "
+          ) {
+
+            event.preventDefault();
+
+            scrollToDownload();
+
+          }
+
+        });
+
+
+        productsGrid.appendChild(card);
+
+      });
+
+
+      section.append(
+        header,
+        productsHeading,
+        productsGrid
+      );
+
+      return section;
+
+    }
+
+
+    /* =====================================
+       LOAD FOOD SELLERS
+    ===================================== */
+
+    async function loadFoodSellers() {
+
+      if (loadingSellers) return;
+
+      loadingSellers = true;
+
+      retryBtn.style.display = "none";
+
+      sellersMessage.style.display = "block";
+
+      sellersMessage.textContent =
+        "Loading food sellers and products...";
+
+      sellersContainer.innerHTML = "";
+
+
+      try {
+
+        const response = await fetch(API_URL, {
+          method: "GET",
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+
+        if (!response.ok) {
+          throw new Error("Unable to load food sellers");
+        }
+
+
+        const data = await response.json();
+
+
+        if (
+          data.success !== true ||
+          !Array.isArray(data.sellers)
+        ) {
+          throw new Error("Invalid API response");
+        }
+
+
+        /* NO SELLERS */
+
+        if (data.sellers.length === 0) {
+
+          sellersMessage.textContent =
+            "No eligible food sellers or food products are currently available.";
+
+          return;
+
+        }
+
+
+        /* DISPLAY SELLERS */
+
+        let displayedSellers = 0;
+
+
+        data.sellers.forEach(seller => {
+
+          if (
+            !seller ||
+            !seller.fssaiNumber ||
+            !Array.isArray(seller.products) ||
+            seller.products.length === 0
+          ) {
+            return;
+          }
+
+
+          const sellerCard = createSellerCard(seller);
+
+          sellersContainer.appendChild(sellerCard);
+
+          displayedSellers++;
+
+        });
+
+
+        if (displayedSellers === 0) {
+
+          sellersMessage.textContent =
+            "No food sellers are currently available.";
+
+        } else {
+
+          sellersMessage.style.display = "none";
+
+        }
+
+
+      } catch (error) {
+
+        console.error("Food Sellers API Error:", error);
+
+        sellersMessage.textContent =
+          "Unable to load food sellers. Please try again.";
+
+        retryBtn.style.display = "block";
+
+
+      } finally {
+
+        loadingSellers = false;
+
+      }
+
+    }
+
+
+    /* INITIAL API CALL */
+
+    loadFoodSellers();
+
+  </script>
+
+</body>
+</html>
