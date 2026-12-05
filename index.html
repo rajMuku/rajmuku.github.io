@@ -194,11 +194,145 @@
         Discover nearby stores and shop conveniently.
       </p>
     </section>
+    
+<section id="products" style="padding:60px 6%; background:#f8faf8;">
+  <div style="max-width:1200px;margin:auto;">
+    <h2 style="font-size:32px;">Explore Products</h2>
+    <p style="color:#66736a;margin:10px 0 25px;">
+      Discover products from local shops.
+    </p>
+
+    <div id="itemsContainer"
+      style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;">
+    </div>
+
+    <p id="itemsMessage" style="text-align:center;padding:20px;">
+      Loading products...
+    </p>
+
+    <div style="text-align:center;margin-top:20px;">
+      <button id="loadMoreBtn"
+        style="display:none;padding:13px 25px;background:#16834a;color:white;border:0;border-radius:8px;cursor:pointer;">
+        Load More
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
   </main>
 
   <footer id="contact">
     <p>© 2026 Meri Shop App. All Rights Reserved.</p>
   </footer>
+
+  
+<script>
+const API_URL =
+  "https://9pqdqgmzu3.ap-south-1.awsapprunner.com/items/all";
+
+let currentPage = 1;
+let loading = false;
+let totalItems = 0;
+
+const container = document.getElementById("itemsContainer");
+const message = document.getElementById("itemsMessage");
+const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+async function loadItems() {
+  if (loading) return;
+
+  loading = true;
+  loadMoreBtn.disabled = true;
+  message.textContent = "Loading products...";
+
+  try {
+    const response = await fetch(
+      `${API_URL}?page=${currentPage}&limit=20`
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load products");
+    }
+
+    const data = await response.json();
+
+    if (data.status !== "success") {
+      throw new Error("Invalid API response");
+    }
+
+    totalItems = data.total || 0;
+
+    data.items.forEach(item => {
+      const card = document.createElement("div");
+
+      card.style.cssText = `
+        background:white;
+        border-radius:12px;
+        padding:12px;
+        box-shadow:0 2px 12px #00000010;
+      `;
+
+      const img = document.createElement("img");
+      img.src = item.image || "";
+      img.alt = item.itemName || "Product";
+      img.loading = "lazy";
+
+      img.style.cssText = `
+        width:100%;
+        height:170px;
+        object-fit:cover;
+        border-radius:8px;
+        background:#eee;
+      `;
+
+      img.onerror = () => {
+        img.style.display = "none";
+      };
+
+      const name = document.createElement("h3");
+      name.textContent = item.itemName || "Unnamed Product";
+      name.style.margin = "12px 0 6px";
+
+      const price = document.createElement("p");
+      price.textContent = "₹" + (item.totalPrice ?? item.price ?? 0);
+      price.style.cssText = "color:#16834a;font-weight:bold;";
+
+      const shop = document.createElement("p");
+      shop.textContent = item.shopname || "Local Shop";
+      shop.style.cssText = "color:#777;margin-top:8px;";
+
+      card.append(img, name, price, shop);
+      container.appendChild(card);
+    });
+
+    if (data.items.length === 0 && currentPage === 1) {
+      message.textContent = "No products available.";
+    } else {
+      message.textContent = "";
+    }
+
+    loadMoreBtn.style.display =
+      container.children.length < totalItems ? "inline-block" : "none";
+
+  } catch (error) {
+    console.error("Items API Error:", error);
+    message.textContent = "Unable to load products. Please try again.";
+  } finally {
+    loading = false;
+    loadMoreBtn.disabled = false;
+  }
+}
+
+loadMoreBtn.addEventListener("click", () => {
+  currentPage++;
+  loadItems();
+});
+
+loadItems();
+</script>
+</body>
+
 
 </body>
 </html>
