@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="description" content="Meri Shop App - Shop Local, Shop Smart. Discover local shops and products near you.">
-
   <meta name="theme-color" content="#16834a">
 
   <title>Meri Shop App | Shop Local, Shop Smart</title>
@@ -31,7 +30,7 @@
     /* HEADER */
 
     header {
-      height: 75px;
+      min-height: 75px;
       padding: 0 7%;
       display: flex;
       align-items: center;
@@ -79,7 +78,7 @@
       display: block;
     }
 
-    /* HOME HERO */
+    /* HERO */
 
     .hero {
       min-height: 500px;
@@ -125,6 +124,8 @@
       text-decoration: none;
       border-radius: 8px;
       font-weight: bold;
+      border: 0;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -155,8 +156,7 @@
 
     #itemsContainer {
       display: grid;
-      grid-template-columns:
-        repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 22px;
     }
 
@@ -166,10 +166,17 @@
       padding: 12px;
       box-shadow: 0 2px 12px #00000010;
       transition: transform 0.2s;
+      cursor: pointer;
+      outline-offset: 3px;
     }
 
     .product-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
+      box-shadow: 0 5px 18px #00000018;
+    }
+
+    .product-card:focus-visible {
+      outline: 2px solid #16834a;
     }
 
     .product-card img {
@@ -183,6 +190,7 @@
     .product-card h3 {
       font-size: 17px;
       margin: 12px 0 8px;
+      color: #17251c;
     }
 
     .product-price {
@@ -195,6 +203,13 @@
       color: #777;
       font-size: 14px;
       margin-top: 8px;
+    }
+
+    .product-hint {
+      color: #16834a;
+      font-size: 12px;
+      margin-top: 12px;
+      font-weight: bold;
     }
 
     #itemsMessage {
@@ -219,7 +234,58 @@
       background: #106438;
     }
 
-    /* ABOUT & PRIVACY */
+    /* DOWNLOAD APP SECTION */
+
+    .download-section {
+      padding: 75px 6%;
+      text-align: center;
+      background: linear-gradient(120deg, #effaf2, #e2f5e8);
+    }
+
+    .download-section h2 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .download-section p {
+      color: #66736a;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .store-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .store-buttons a {
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .store-buttons a:hover {
+      transform: translateY(-4px);
+    }
+
+    .store-buttons img {
+      display: block;
+      width: 180px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .download-note {
+      font-size: 13px !important;
+      margin-top: 22px !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* ABOUT PAGE */
 
     .content-page {
       max-width: 1000px;
@@ -291,7 +357,6 @@
     @media(max-width: 650px) {
 
       header {
-        height: auto;
         min-height: 70px;
         padding: 15px 5%;
         flex-direction: column;
@@ -334,8 +399,7 @@
       }
 
       #itemsContainer {
-        grid-template-columns:
-          repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
 
@@ -363,10 +427,28 @@
         font-size: 30px;
       }
 
+      .download-section {
+        padding: 55px 5%;
+      }
+
+      .download-section h2 {
+        font-size: 27px;
+      }
+
+      .store-buttons {
+        gap: 8px;
+      }
+
+      .store-buttons img {
+        width: 150px;
+        height: 58px;
+      }
+
       .footer-links {
         gap: 16px;
       }
     }
+
   </style>
 </head>
 
@@ -381,6 +463,7 @@
     </div>
 
     <nav>
+
       <a href="#home" class="active" data-page="home">
         Home
       </a>
@@ -389,9 +472,14 @@
         About Us
       </a>
 
-    <a href="https://rajmuku.github.io/merishop-privacy-policy/merishop.html">
-  Privacy Policy
-</a>
+      <a
+        href="https://rajmuku.github.io/merishop-privacy-policy/merishop.html"
+        target="_blank"
+        rel="noopener"
+      >
+        Privacy Policy
+      </a>
+
     </nav>
 
   </header>
@@ -404,6 +492,8 @@
     <!-- HOME PAGE -->
 
     <section class="page active" id="home">
+
+      <!-- HERO -->
 
       <div class="hero">
 
@@ -443,6 +533,7 @@
 
           <p>
             Discover products from local shops.
+            Click on any product to download our app.
           </p>
 
         </div>
@@ -456,6 +547,62 @@
         <button id="loadMoreBtn">
           Load More
         </button>
+
+      </section>
+
+
+      <!-- DOWNLOAD APP SECTION -->
+
+      <section class="download-section" id="download-app">
+
+        <h2>Download Meri Shop App</h2>
+
+        <p>
+          Love our products? Download the Meri Shop App
+          to explore local shops and enjoy a smarter
+          shopping experience.
+        </p>
+
+        <div class="store-buttons">
+
+          <!-- GOOGLE PLAY -->
+
+          <a
+            href="https://play.google.com/store/apps/details?id=com.meriShopApp&pcampaignid=web_share"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Meri Shop on Google Play"
+          >
+
+            <img
+              src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+              alt="Get it on Google Play"
+            >
+
+          </a>
+
+
+          <!-- APP STORE -->
+
+          <a
+            href="https://apps.apple.com/in/app/meri-shop/id6800279136"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download Meri Shop on Apple App Store"
+          >
+
+            <img
+              src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us"
+              alt="Download on the App Store"
+            >
+
+          </a>
+
+        </div>
+
+        <p class="download-note">
+          Available on Android and iOS.
+        </p>
 
       </section>
 
@@ -507,139 +654,6 @@
 
     </section>
 
-
-    <!-- PRIVACY POLICY PAGE -->
-
-    <section class="page" id="privacy-policy">
-
-      <div class="content-page">
-
-        <h1>Privacy Policy</h1>
-
-        <p>
-          Last Updated: December 2026
-        </p>
-
-        <p>
-          Meri Shop App respects your privacy.
-          This Privacy Policy explains how information
-          may be collected, used and protected when
-          you use our platform.
-        </p>
-
-        <h2>1. Information We Collect</h2>
-
-        <p>
-          We may collect information such as name,
-          email address, mobile number, shop details,
-          delivery address and other information
-          provided when using our services.
-        </p>
-
-        <h2>2. Location Information</h2>
-
-        <p>
-          Location information may be used, with
-          the required device permission, to help
-          identify nearby shops, calculate delivery
-          distances and provide location-based services.
-        </p>
-
-        <h2>3. Order and Payment Information</h2>
-
-        <p>
-          We process order-related information
-          such as purchased products, order details,
-          payment status and transaction references
-          to provide our services.
-        </p>
-
-        <p>
-          Payments may be processed through
-          third-party payment service providers.
-          Their privacy policies and terms may also apply.
-        </p>
-
-        <h2>4. Device Information and Notifications</h2>
-
-        <p>
-          We may use device information and
-          notification tokens to provide important
-          updates about orders and app services,
-          subject to your device settings.
-        </p>
-
-        <h2>5. How We Use Information</h2>
-
-        <p>
-          Information may be used to:
-        </p>
-
-        <p>
-          • Provide and improve our services.<br>
-          • Process orders and payments.<br>
-          • Connect customers with local shops.<br>
-          • Calculate delivery distances.<br>
-          • Send order updates and notifications.<br>
-          • Prevent fraud and maintain platform security.
-        </p>
-
-        <h2>6. Information Sharing</h2>
-
-        <p>
-          Relevant information may be shared with
-          shops, delivery partners, payment providers
-          and service providers when necessary
-          to fulfil orders and operate the platform.
-        </p>
-
-        <h2>7. Data Security</h2>
-
-        <p>
-          We take reasonable measures to protect
-          information against unauthorized access,
-          misuse or disclosure.
-        </p>
-
-        <h2>8. Data Retention and Deletion</h2>
-
-        <p>
-          Information may be retained for as long
-          as necessary to provide services, meet
-          legal requirements and resolve disputes.
-          Users may contact us to request information
-          about their data or account deletion.
-        </p>
-
-        <h2>9. Children's Privacy</h2>
-
-        <p>
-          Our platform is not intended to knowingly
-          collect personal information from children
-          in violation of applicable laws.
-        </p>
-
-        <h2>10. Changes to This Policy</h2>
-
-        <p>
-          We may update this Privacy Policy from
-          time to time. Any updated version will
-          be published on this page.
-        </p>
-
-        <h2>11. Contact Us</h2>
-
-        <p>
-          If you have questions about this Privacy
-          Policy or your personal information,
-          please contact the Meri Shop App team
-          through our official contact details.
-        </p>
-
-      </div>
-
-    </section>
-
   </main>
 
 
@@ -653,13 +667,21 @@
 
     <div class="footer-links">
 
-      <a href="#home">Home</a>
+      <a href="#home">
+        Home
+      </a>
 
-      <a href="#about">About Us</a>
+      <a href="#about">
+        About Us
+      </a>
 
-    <a href="https://rajmuku.github.io/merishop-privacy-policy/merishop.html">
-  Privacy Policy
-</a>
+      <a
+        href="https://rajmuku.github.io/merishop-privacy-policy/merishop.html"
+        target="_blank"
+        rel="noopener"
+      >
+        Privacy Policy
+      </a>
 
     </div>
 
@@ -684,8 +706,7 @@
 
       const validPages = [
         "home",
-        "about",
-        "privacy-policy"
+        "about"
       ];
 
       if (!validPages.includes(pageName)) {
@@ -698,28 +719,50 @@
 
       document.getElementById(pageName).classList.add("active");
 
-      document.querySelectorAll("nav a").forEach(link => {
+      document.querySelectorAll("nav a[data-page]").forEach(link => {
+
         link.classList.toggle(
           "active",
           link.dataset.page === pageName
         );
+
       });
 
       window.scrollTo({
         top: 0,
         behavior: "smooth"
       });
+
     }
 
+
     function handleNavigation() {
-      const pageName = location.hash.replace("#", "") || "home";
+
+      const pageName =
+        location.hash.replace("#", "") || "home";
 
       showPage(pageName);
+
     }
 
     window.addEventListener("hashchange", handleNavigation);
 
     handleNavigation();
+
+
+    /* SCROLL TO APP DOWNLOAD SECTION */
+
+    function scrollToDownload() {
+
+      const downloadSection =
+        document.getElementById("download-app");
+
+      downloadSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
 
 
     /* PRODUCTS API */
@@ -772,26 +815,49 @@
 
         totalItems = Number(data.total) || 0;
 
+
+        /* CREATE PRODUCT CARDS */
+
         data.items.forEach(item => {
 
           const card = document.createElement("div");
 
           card.className = "product-card";
 
+          card.setAttribute("role", "button");
+
+          card.setAttribute("tabindex", "0");
+
+          card.setAttribute(
+            "aria-label",
+            `${item.itemName || "Product"}. Download Meri Shop App to explore this product.`
+          );
+
+
+          /* PRODUCT IMAGE */
+
           const img = document.createElement("img");
 
           img.src = item.image || "";
+
           img.alt = item.itemName || "Product";
+
           img.loading = "lazy";
 
           img.onerror = () => {
             img.style.display = "none";
           };
 
+
+          /* PRODUCT NAME */
+
           const name = document.createElement("h3");
 
           name.textContent =
             item.itemName || "Unnamed Product";
+
+
+          /* PRODUCT PRICE */
 
           const price = document.createElement("p");
 
@@ -800,6 +866,9 @@
           price.textContent =
             "₹" + (item.totalPrice ?? item.price ?? 0);
 
+
+          /* SHOP NAME */
+
           const shop = document.createElement("p");
 
           shop.className = "product-shop";
@@ -807,15 +876,61 @@
           shop.textContent =
             item.shopname || "Local Shop";
 
-          card.append(img, name, price, shop);
+
+          /* DOWNLOAD MESSAGE */
+
+          const hint = document.createElement("p");
+
+          hint.className = "product-hint";
+
+          hint.textContent = "Tap to download app →";
+
+
+          /* ADD ELEMENTS */
+
+          card.append(
+            img,
+            name,
+            price,
+            shop,
+            hint
+          );
+
+
+          /* PRODUCT CLICK */
+
+          card.addEventListener("click", scrollToDownload);
+
+          card.addEventListener("keydown", event => {
+
+            if (
+              event.key === "Enter" ||
+              event.key === " "
+            ) {
+
+              event.preventDefault();
+
+              scrollToDownload();
+
+            }
+
+          });
+
 
           container.appendChild(card);
 
         });
 
-        if (currentPage === 1 && data.items.length === 0) {
 
-          message.textContent = "No products available.";
+        /* EMPTY PRODUCTS */
+
+        if (
+          currentPage === 1 &&
+          data.items.length === 0
+        ) {
+
+          message.textContent =
+            "No products available.";
 
         } else {
 
@@ -823,10 +938,14 @@
 
         }
 
+
+        /* LOAD MORE BUTTON */
+
         loadMoreBtn.style.display =
           container.children.length < totalItems
             ? "block"
             : "none";
+
 
       } catch (error) {
 
@@ -846,6 +965,8 @@
     }
 
 
+    /* LOAD MORE */
+
     loadMoreBtn.addEventListener("click", () => {
 
       if (loading) return;
@@ -856,6 +977,8 @@
 
     });
 
+
+    /* INITIAL LOAD */
 
     loadItems();
 
