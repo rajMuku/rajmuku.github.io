@@ -1,10 +1,14 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meri Shop App - Shop Local, Shop Smart.">
+
+  <meta name="description" content="Meri Shop App - Shop Local, Shop Smart. Discover local shops and products near you.">
+
+  <meta name="theme-color" content="#16834a">
+
   <title>Meri Shop App | Shop Local, Shop Smart</title>
 
   <style>
@@ -14,51 +18,86 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: Arial, sans-serif;
       color: #17251c;
-      background: #ffffff;
+      background: #fff;
     }
+
+    /* HEADER */
 
     header {
       height: 75px;
-      padding: 0 8%;
+      padding: 0 7%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: white;
+      justify-content: space-between;
+      background: #fff;
       box-shadow: 0 2px 12px #0000000d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .logo {
-      color: #16834a;
       font-size: 26px;
       font-weight: bold;
+      color: #16834a;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
     }
 
     nav a {
       text-decoration: none;
       color: #333;
-      margin-left: 25px;
       font-size: 15px;
+      font-weight: 600;
+      transition: 0.2s;
     }
 
+    nav a:hover,
+    nav a.active {
+      color: #16834a;
+    }
+
+    /* PAGE SYSTEM */
+
+    .page {
+      display: none;
+      min-height: 70vh;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* HOME HERO */
+
     .hero {
-      min-height: 550px;
+      min-height: 500px;
       padding: 100px 8%;
       display: flex;
       align-items: center;
-      background: #effaf2;
+      background: linear-gradient(120deg, #effaf2, #e2f5e8);
     }
 
     .hero-content {
-      max-width: 650px;
+      max-width: 680px;
     }
 
     .tag {
       color: #16834a;
       font-weight: bold;
       margin-bottom: 20px;
+      letter-spacing: 1px;
     }
 
     .hero h1 {
@@ -92,60 +131,240 @@
       background: #106438;
     }
 
-    .about {
+    /* PRODUCTS */
+
+    .products {
+      padding: 70px 7%;
+      background: #f8faf8;
+    }
+
+    .section-heading {
       text-align: center;
-      padding: 85px 8%;
+      margin-bottom: 35px;
     }
 
-    .about h2 {
+    .section-heading h2 {
       font-size: 34px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
-    .about p {
-      max-width: 650px;
-      margin: auto;
+    .section-heading p {
       color: #66736a;
-      line-height: 1.8;
-      font-size: 17px;
+      line-height: 1.6;
     }
+
+    #itemsContainer {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fill, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 12px #00000010;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #eee;
+    }
+
+    .product-card h3 {
+      font-size: 17px;
+      margin: 12px 0 8px;
+    }
+
+    .product-price {
+      color: #16834a;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .product-shop {
+      color: #777;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    #itemsMessage {
+      text-align: center;
+      color: #66736a;
+      padding: 25px;
+    }
+
+    #loadMoreBtn {
+      display: none;
+      margin: 30px auto 0;
+      padding: 13px 28px;
+      background: #16834a;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    #loadMoreBtn:hover {
+      background: #106438;
+    }
+
+    /* ABOUT & PRIVACY */
+
+    .content-page {
+      max-width: 1000px;
+      margin: auto;
+      padding: 75px 7%;
+      min-height: 600px;
+    }
+
+    .content-page h1 {
+      color: #16834a;
+      font-size: 38px;
+      margin-bottom: 25px;
+    }
+
+    .content-page h2 {
+      font-size: 22px;
+      margin: 28px 0 12px;
+    }
+
+    .content-page p {
+      color: #66736a;
+      line-height: 1.9;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* FOOTER */
 
     footer {
       background: #17251c;
       color: white;
-      padding: 30px 8%;
+      padding: 35px 7%;
       text-align: center;
     }
 
+    .footer-logo {
+      color: #5bd58a;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: #5bd58a;
+    }
+
+    footer p {
+      color: #b8c5bc;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    /* MOBILE */
+
     @media(max-width: 650px) {
+
       header {
-        padding: 0 5%;
+        height: auto;
+        min-height: 70px;
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
       }
 
       .logo {
-        font-size: 21px;
+        font-size: 24px;
+      }
+
+      nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
       }
 
       nav a {
-        margin-left: 10px;
-        font-size: 12px;
+        font-size: 13px;
       }
 
       .hero {
-        min-height: 450px;
-        padding: 75px 6%;
+        min-height: 420px;
+        padding: 70px 6%;
       }
 
       .hero h1 {
-        font-size: 38px;
+        font-size: 39px;
       }
 
       .hero p {
         font-size: 16px;
       }
 
-      .about {
-        padding: 65px 6%;
+      .products {
+        padding: 55px 5%;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      #itemsContainer {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-card {
+        padding: 9px;
+      }
+
+      .product-card img {
+        height: 140px;
+      }
+
+      .product-card h3 {
+        font-size: 14px;
+      }
+
+      .product-price {
+        font-size: 16px;
+      }
+
+      .content-page {
+        padding: 55px 6%;
+      }
+
+      .content-page h1 {
+        font-size: 30px;
+      }
+
+      .footer-links {
+        gap: 16px;
       }
     }
   </style>
@@ -153,186 +372,493 @@
 
 <body>
 
+  <!-- HEADER -->
+
   <header>
-    <div class="logo">Meri Shop</div>
+
+    <div class="logo" onclick="showPage('home')">
+      Meri Shop
+    </div>
 
     <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" class="active" data-page="home">
+        Home
+      </a>
+
+      <a href="#about" data-page="about">
+        About Us
+      </a>
+
+      <a href="#privacy-policy" data-page="privacy-policy">
+        Privacy Policy
+      </a>
     </nav>
+
   </header>
 
+
+  <!-- MAIN -->
+
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="tag">WELCOME TO MERI SHOP APP</div>
 
-        <h1>
-          Shop Local,<br>
-          <span>Shop Smart!</span>
-        </h1>
+    <!-- HOME PAGE -->
 
-        <p>
-          Discover local shops, explore products
-          and enjoy a smarter shopping experience
-          with Meri Shop App.
+    <section class="page active" id="home">
+
+      <div class="hero">
+
+        <div class="hero-content">
+
+          <div class="tag">
+            WELCOME TO MERI SHOP APP
+          </div>
+
+          <h1>
+            Shop Local,<br>
+            <span>Shop Smart!</span>
+          </h1>
+
+          <p>
+            Discover local shops, explore products
+            and enjoy a smarter shopping experience
+            with Meri Shop App.
+          </p>
+
+          <a href="#products" class="btn">
+            Explore Products
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCTS SECTION -->
+
+      <section class="products" id="products">
+
+        <div class="section-heading">
+
+          <h2>Explore Products</h2>
+
+          <p>
+            Discover products from local shops.
+          </p>
+
+        </div>
+
+        <div id="itemsContainer"></div>
+
+        <p id="itemsMessage">
+          Loading products...
         </p>
 
-        <a href="#about" class="btn">
-          Explore Meri Shop
-        </a>
+        <button id="loadMoreBtn">
+          Load More
+        </button>
+
+      </section>
+
+    </section>
+
+
+    <!-- ABOUT PAGE -->
+
+    <section class="page" id="about">
+
+      <div class="content-page">
+
+        <h1>About Meri Shop App</h1>
+
+        <p>
+          Welcome to Meri Shop App, a platform designed
+          to connect customers with local shops.
+        </p>
+
+        <p>
+          Our goal is to make local shopping easier
+          and more convenient by helping customers
+          discover products and shops in their area.
+        </p>
+
+        <h2>Our Mission</h2>
+
+        <p>
+          Our mission is to support local businesses,
+          help shops reach more customers and provide
+          a convenient shopping experience.
+        </p>
+
+        <h2>What We Offer</h2>
+
+        <p>
+          Discover local shops, explore available
+          products and place orders through the
+          Meri Shop App platform.
+        </p>
+
+        <h2>Shop Local, Shop Smart!</h2>
+
+        <p>
+          Thank you for being a part of Meri Shop App.
+        </p>
+
       </div>
+
     </section>
 
-    <section class="about" id="about">
-      <h2>About Meri Shop</h2>
 
-      <p>
-        Meri Shop App connects customers with
-        local shops and makes shopping easier.
-        Discover nearby stores and shop conveniently.
-      </p>
+    <!-- PRIVACY POLICY PAGE -->
+
+    <section class="page" id="privacy-policy">
+
+      <div class="content-page">
+
+        <h1>Privacy Policy</h1>
+
+        <p>
+          Last Updated: December 2026
+        </p>
+
+        <p>
+          Meri Shop App respects your privacy.
+          This Privacy Policy explains how information
+          may be collected, used and protected when
+          you use our platform.
+        </p>
+
+        <h2>1. Information We Collect</h2>
+
+        <p>
+          We may collect information such as name,
+          email address, mobile number, shop details,
+          delivery address and other information
+          provided when using our services.
+        </p>
+
+        <h2>2. Location Information</h2>
+
+        <p>
+          Location information may be used, with
+          the required device permission, to help
+          identify nearby shops, calculate delivery
+          distances and provide location-based services.
+        </p>
+
+        <h2>3. Order and Payment Information</h2>
+
+        <p>
+          We process order-related information
+          such as purchased products, order details,
+          payment status and transaction references
+          to provide our services.
+        </p>
+
+        <p>
+          Payments may be processed through
+          third-party payment service providers.
+          Their privacy policies and terms may also apply.
+        </p>
+
+        <h2>4. Device Information and Notifications</h2>
+
+        <p>
+          We may use device information and
+          notification tokens to provide important
+          updates about orders and app services,
+          subject to your device settings.
+        </p>
+
+        <h2>5. How We Use Information</h2>
+
+        <p>
+          Information may be used to:
+        </p>
+
+        <p>
+          • Provide and improve our services.<br>
+          • Process orders and payments.<br>
+          • Connect customers with local shops.<br>
+          • Calculate delivery distances.<br>
+          • Send order updates and notifications.<br>
+          • Prevent fraud and maintain platform security.
+        </p>
+
+        <h2>6. Information Sharing</h2>
+
+        <p>
+          Relevant information may be shared with
+          shops, delivery partners, payment providers
+          and service providers when necessary
+          to fulfil orders and operate the platform.
+        </p>
+
+        <h2>7. Data Security</h2>
+
+        <p>
+          We take reasonable measures to protect
+          information against unauthorized access,
+          misuse or disclosure.
+        </p>
+
+        <h2>8. Data Retention and Deletion</h2>
+
+        <p>
+          Information may be retained for as long
+          as necessary to provide services, meet
+          legal requirements and resolve disputes.
+          Users may contact us to request information
+          about their data or account deletion.
+        </p>
+
+        <h2>9. Children's Privacy</h2>
+
+        <p>
+          Our platform is not intended to knowingly
+          collect personal information from children
+          in violation of applicable laws.
+        </p>
+
+        <h2>10. Changes to This Policy</h2>
+
+        <p>
+          We may update this Privacy Policy from
+          time to time. Any updated version will
+          be published on this page.
+        </p>
+
+        <h2>11. Contact Us</h2>
+
+        <p>
+          If you have questions about this Privacy
+          Policy or your personal information,
+          please contact the Meri Shop App team
+          through our official contact details.
+        </p>
+
+      </div>
+
     </section>
-    
-<section id="products" style="padding:60px 6%; background:#f8faf8;">
-  <div style="max-width:1200px;margin:auto;">
-    <h2 style="font-size:32px;">Explore Products</h2>
-    <p style="color:#66736a;margin:10px 0 25px;">
-      Discover products from local shops.
-    </p>
-
-    <div id="itemsContainer"
-      style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;">
-    </div>
-
-    <p id="itemsMessage" style="text-align:center;padding:20px;">
-      Loading products...
-    </p>
-
-    <div style="text-align:center;margin-top:20px;">
-      <button id="loadMoreBtn"
-        style="display:none;padding:13px 25px;background:#16834a;color:white;border:0;border-radius:8px;cursor:pointer;">
-        Load More
-      </button>
-    </div>
-  </div>
-</section>
-</main>
 
   </main>
 
-  <footer id="contact">
-    <p>© 2026 Meri Shop App. All Rights Reserved.</p>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-logo">
+      Meri Shop App
+    </div>
+
+    <div class="footer-links">
+
+      <a href="#home">Home</a>
+
+      <a href="#about">About Us</a>
+
+      <a href="#privacy-policy">Privacy Policy</a>
+
+    </div>
+
+    <p>
+      © 2026 Meri Shop App. All Rights Reserved.
+    </p>
+
+    <p>
+      Shop Local, Shop Smart!
+    </p>
+
   </footer>
 
-  
-<script>
-const API_URL =
-  "https://9pqdqgmzu3.ap-south-1.awsapprunner.com/items/all";
 
-let currentPage = 1;
-let loading = false;
-let totalItems = 0;
+  <!-- JAVASCRIPT -->
 
-const container = document.getElementById("itemsContainer");
-const message = document.getElementById("itemsMessage");
-const loadMoreBtn = document.getElementById("loadMoreBtn");
+  <script>
 
-async function loadItems() {
-  if (loading) return;
+    /* PAGE NAVIGATION */
 
-  loading = true;
-  loadMoreBtn.disabled = true;
-  message.textContent = "Loading products...";
+    function showPage(pageName) {
 
-  try {
-    const response = await fetch(
-      `${API_URL}?page=${currentPage}&limit=20`
-    );
+      const validPages = [
+        "home",
+        "about",
+        "privacy-policy"
+      ];
 
-    if (!response.ok) {
-      throw new Error("Unable to load products");
+      if (!validPages.includes(pageName)) {
+        pageName = "home";
+      }
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.getElementById(pageName).classList.add("active");
+
+      document.querySelectorAll("nav a").forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.dataset.page === pageName
+        );
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     }
 
-    const data = await response.json();
+    function handleNavigation() {
+      const pageName = location.hash.replace("#", "") || "home";
 
-    if (data.status !== "success") {
-      throw new Error("Invalid API response");
+      showPage(pageName);
     }
 
-    totalItems = data.total || 0;
+    window.addEventListener("hashchange", handleNavigation);
 
-    data.items.forEach(item => {
-      const card = document.createElement("div");
+    handleNavigation();
 
-      card.style.cssText = `
-        background:white;
-        border-radius:12px;
-        padding:12px;
-        box-shadow:0 2px 12px #00000010;
-      `;
 
-      const img = document.createElement("img");
-      img.src = item.image || "";
-      img.alt = item.itemName || "Product";
-      img.loading = "lazy";
+    /* PRODUCTS API */
 
-      img.style.cssText = `
-        width:100%;
-        height:170px;
-        object-fit:cover;
-        border-radius:8px;
-        background:#eee;
-      `;
+    const API_URL =
+      "https://9pqdqgmzu3.ap-south-1.awsapprunner.com/items/all";
 
-      img.onerror = () => {
-        img.style.display = "none";
-      };
+    let currentPage = 1;
+    let loading = false;
+    let totalItems = 0;
 
-      const name = document.createElement("h3");
-      name.textContent = item.itemName || "Unnamed Product";
-      name.style.margin = "12px 0 6px";
+    const container =
+      document.getElementById("itemsContainer");
 
-      const price = document.createElement("p");
-      price.textContent = "₹" + (item.totalPrice ?? item.price ?? 0);
-      price.style.cssText = "color:#16834a;font-weight:bold;";
+    const message =
+      document.getElementById("itemsMessage");
 
-      const shop = document.createElement("p");
-      shop.textContent = item.shopname || "Local Shop";
-      shop.style.cssText = "color:#777;margin-top:8px;";
+    const loadMoreBtn =
+      document.getElementById("loadMoreBtn");
 
-      card.append(img, name, price, shop);
-      container.appendChild(card);
+
+    async function loadItems() {
+
+      if (loading) return;
+
+      loading = true;
+
+      loadMoreBtn.disabled = true;
+
+      message.textContent = "Loading products...";
+
+      try {
+
+        const response = await fetch(
+          `${API_URL}?page=${currentPage}&limit=20`
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load products");
+        }
+
+        const data = await response.json();
+
+        if (
+          data.status !== "success" ||
+          !Array.isArray(data.items)
+        ) {
+          throw new Error("Invalid API response");
+        }
+
+        totalItems = Number(data.total) || 0;
+
+        data.items.forEach(item => {
+
+          const card = document.createElement("div");
+
+          card.className = "product-card";
+
+          const img = document.createElement("img");
+
+          img.src = item.image || "";
+          img.alt = item.itemName || "Product";
+          img.loading = "lazy";
+
+          img.onerror = () => {
+            img.style.display = "none";
+          };
+
+          const name = document.createElement("h3");
+
+          name.textContent =
+            item.itemName || "Unnamed Product";
+
+          const price = document.createElement("p");
+
+          price.className = "product-price";
+
+          price.textContent =
+            "₹" + (item.totalPrice ?? item.price ?? 0);
+
+          const shop = document.createElement("p");
+
+          shop.className = "product-shop";
+
+          shop.textContent =
+            item.shopname || "Local Shop";
+
+          card.append(img, name, price, shop);
+
+          container.appendChild(card);
+
+        });
+
+        if (currentPage === 1 && data.items.length === 0) {
+
+          message.textContent = "No products available.";
+
+        } else {
+
+          message.textContent = "";
+
+        }
+
+        loadMoreBtn.style.display =
+          container.children.length < totalItems
+            ? "block"
+            : "none";
+
+      } catch (error) {
+
+        console.error("Items API Error:", error);
+
+        message.textContent =
+          "Unable to load products. Please try again.";
+
+      } finally {
+
+        loading = false;
+
+        loadMoreBtn.disabled = false;
+
+      }
+
+    }
+
+
+    loadMoreBtn.addEventListener("click", () => {
+
+      if (loading) return;
+
+      currentPage++;
+
+      loadItems();
+
     });
 
-    if (data.items.length === 0 && currentPage === 1) {
-      message.textContent = "No products available.";
-    } else {
-      message.textContent = "";
-    }
 
-    loadMoreBtn.style.display =
-      container.children.length < totalItems ? "inline-block" : "none";
+    loadItems();
 
-  } catch (error) {
-    console.error("Items API Error:", error);
-    message.textContent = "Unable to load products. Please try again.";
-  } finally {
-    loading = false;
-    loadMoreBtn.disabled = false;
-  }
-}
-
-loadMoreBtn.addEventListener("click", () => {
-  currentPage++;
-  loadItems();
-});
-
-loadItems();
-</script>
-</body>
-
+  </script>
 
 </body>
 </html>
+```
